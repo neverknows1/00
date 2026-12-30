@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生日快乐，00 ✦ 零点来信</title>
+  <meta name="description" content="给 00 的生日祝福：一封零点送达的信、一场为你绽放的烟花。">
+  <meta name="theme-color" content="#060916">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Open Graph / 社交分享（部署后把 og:image 换成你的完整域名地址，见 README） -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="生日快乐，00 ✦ 零点来信">
+  <meta property="og:description" content="有一份心意，只等零点交给你。轻触火漆印，拆开这封写给你的生日来信。">
+  <meta property="og:image" content="/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="生日快乐，00 · 零点来信">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="生日快乐，00 ✦ 零点来信">
+  <meta name="twitter:description" content="有一份心意，只等零点交给你。">
+  <meta name="twitter:image" content="/assets/img/og-cover.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-600-italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin-variable.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- 让动画初始隐藏状态只在 JS 可用时生效；没有 JS 时页面也能正常阅读 -->
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript>
+    <style>
+      .intro, .fx-canvas, .starfield { display: none !important; }
+      html, body { overflow: auto !important; height: auto !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .paper__sign, .paper__ps { opacity: 1 !important; transform: none !important; }
+      .ribbon-wrap, .letter-controls { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 背景星尘 & 烟花画布 -->
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- ======================================================================
+       入场惊喜动画
+       ====================================================================== -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro__panel intro__panel--left" aria-hidden="true"></div>
+    <div class="intro__panel intro__panel--right" aria-hidden="true"></div>
+    <div class="intro__grain" aria-hidden="true"></div>
+
+    <div class="intro__inner">
+      <div class="intro__top">
+        <span class="intro__brand">
+          <span class="intro__brand-mark" data-bind="friend.nickname">00</span>
+          <span data-bind="intro.brand">MIDNIGHT LETTER</span>
+        </span>
+        <button class="intro__skip" id="intro-skip" type="button">
+          <span data-bind="intro.skip">跳过动画</span>
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="intro__center">
+        <p class="eyebrow eyebrow--center intro__eyebrow" data-bind="intro.eyebrow">A LETTER SEALED AT MIDNIGHT</p>
+        <div class="intro__title" id="intro-title">
+          <span>有一份心意，</span>
+          <span class="intro__title-accent">只等零点交给你</span>
+        </div>
+        <p class="intro__recipient" data-bind="intro.recipient">收件人：00 · 仅此一封，请亲手拆开</p>
+
+        <div class="intro__seal-wrap">
+          <span class="intro__orbit intro__orbit--one" aria-hidden="true"></span>
+          <span class="intro__orbit intro__orbit--two" aria-hidden="true"></span>
+          <span class="intro__spark intro__spark--a" aria-hidden="true">✦</span>
+          <span class="intro__spark intro__spark--b" aria-hidden="true">✧</span>
+          <span class="intro__spark intro__spark--c" aria-hidden="true">✦</span>
+          <button class="seal" id="intro-open" type="button" aria-label="拆开这封生日来信">
+            <span class="seal__halo" aria-hidden="true"></span>
+            <svg class="seal__ring" viewBox="0 0 248 248" aria-hidden="true">
+              <defs>
+                <path id="seal-circle" d="M 124,124 m -101,0 a 101,101 0 1,1 202,0 a 101,101 0 1,1 -202,0"></path>
+              </defs>
+              <circle cx="124" cy="124" r="118" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width="1"></circle>
+              <circle cx="124" cy="124" r="84" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1" stroke-dasharray="1 6" stroke-linecap="round"></circle>
+              <text class="seal__text">
+                <textPath id="seal-text-path" href="#seal-circle" startOffset="50%" text-anchor="middle" textLength="624" lengthAdjust="spacing">HAPPY BIRTHDAY · 00 · MIDNIGHT LETTER · HAPPY BIRTHDAY · 00 · MIDNIGHT LETTER ·</textPath>
+              </text>
+            </svg>
+            <span class="seal__core">
+              <span class="seal__num" data-bind="friend.nickname">00</span>
+              <span class="seal__star" aria-hidden="true">✦</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="intro__hint">
+          <span class="intro__pulse" aria-hidden="true"></span>
+          <span id="intro-action-text" data-bind="intro.action">轻触火漆印，拆开这封信</span>
+        </p>
+        <p class="intro__kbd" data-bind="intro.kbd">或按 Enter 拆开</p>
+      </div>
+
+      <div class="intro__bottom">
+        <span data-bind="intro.bottomLeft">FROM · 一个永远为你撑腰的朋友</span>
+        <span class="intro__bottom-dot" aria-hidden="true">✦</span>
+        <span data-bind="intro.bottomRight">DEC 30 · 00:00</span>
+      </div>
+    </div>
+
+    <div class="intro__countdown" aria-live="polite">
+      <span class="intro__count-label" data-bind="intro.countLabel">MIDNIGHT IS COMING</span>
+      <span class="intro__count-num" id="intro-count">3</span>
+      <span class="intro__count-final" id="intro-count-final"></span>
+    </div>
+    <div class="intro__flash" aria-hidden="true"></div>
+  </div>
+
+  <!-- ======================================================================
+       顶部导航
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="#top" aria-label="00 的生日来信，回到顶部">
+        <span class="brand__mark" data-bind="friend.nickname">00</span>
+        <span class="brand__text">
+          <span class="brand__name"><span data-bind="friend.nickname">00</span><span class="brand__dot">.</span>BIRTHDAY</span>
+          <span class="brand__sub">MIDNIGHT LETTER</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="页面导航">
+        <a class="site-nav__link" href="#letter"><span>01</span>来信</a>
+        <a class="site-nav__link" href="#sky"><span>02</span>夜空</a>
+      </nav>
+
+      <button class="btn btn--header" id="egg-open-header" type="button">
+        <span class="btn__spark" aria-hidden="true">✦</span>
+        <span>拆彩蛋</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ====================================================================
+         首屏 Hero
+         ==================================================================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="orb orb--gold"></span>
+        <span class="orb orb--rose"></span>
+        <span class="orb orb--lilac"></span>
+        <span class="hero__grid"></span>
+        <span class="hero__ring hero__ring--one"></span>
+        <span class="hero__ring hero__ring--two"></span>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow" data-reveal>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span data-bind="hero.eyebrow">DEC 30 · 00:00 · MIDNIGHT EDITION</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title" tabindex="-1">
+            <span class="hero__hi" data-reveal data-reveal-delay="1">
+              <span data-bind="hero.greetingPrefix">亲爱的</span>
+              <em class="hero__name" data-bind="friend.nickname">00</em><span class="hero__comma">，</span>
+            </span>
+            <span class="hero__big" aria-label="生日快乐">
+              <span class="hero__big-line" data-reveal data-reveal-delay="2" data-big-line="0">生日</span>
+              <span class="hero__big-line hero__big-line--indent" data-reveal data-reveal-delay="3" data-big-line="1">快乐<span class="hero__spark" aria-hidden="true">✦</span></span>
+            </span>
+          </h1>
+
+          <p class="hero__lead" data-reveal data-reveal-delay="4" data-bind="hero.lead">
+            愿新的一岁，你依然自由、明亮、被爱包围。今晚的星光和烟花，都为你而来。
+          </p>
+
+          <div class="hero__actions" data-reveal data-reveal-delay="5">
+            <button class="btn btn--primary" id="hero-firework" type="button">
+              <span class="btn__icon" aria-hidden="true">✦</span>
+              <span data-bind="hero.primaryCta">点亮一束烟花</span>
+            </button>
+            <a class="btn btn--quiet" href="#letter">
+              <span data-bind="hero.secondaryCta">收下这封来信</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v13M4.5 10.5L10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal data-reveal-delay="3">
+          <div class="medallion-wrap">
+            <span class="medallion-glow" aria-hidden="true"></span>
+            <span class="medallion-ring medallion-ring--outer" aria-hidden="true"></span>
+            <span class="medallion-ring medallion-ring--inner" aria-hidden="true"></span>
+            <span class="orbit-star orbit-star--a" aria-hidden="true">✦</span>
+            <span class="orbit-star orbit-star--b" aria-hidden="true">✧</span>
+            <span class="orbit-star orbit-star--c" aria-hidden="true">✦</span>
+
+            <button class="medallion" id="hero-badge" type="button" aria-label="点一下 00 徽章，放一朵烟花">
+              <svg class="medallion__orbit" viewBox="0 0 380 380" aria-hidden="true">
+                <defs>
+                  <path id="medallion-circle" d="M 190,190 m -156,0 a 156,156 0 1,1 312,0 a 156,156 0 1,1 -312,0"></path>
+                </defs>
+                <text class="medallion__orbit-text">
+                  <textPath id="medallion-text-path" href="#medallion-circle" startOffset="50%" text-anchor="middle" textLength="978" lengthAdjust="spacing">HAPPY BIRTHDAY · 00 · MIDNIGHT EDITION ·</textPath>
+                </text>
+              </svg>
+              <span class="medallion__disc">
+                <span class="medallion__top" data-bind="hero.badgeTop">MIDNIGHT EDITION</span>
+                <span class="medallion__num" data-bind="friend.nickname">00</span>
+                <span class="medallion__line" aria-hidden="true"></span>
+                <span class="medallion__bottom" data-bind="hero.badgeBottom">EST. YOUR DAY</span>
+              </span>
+            </button>
+
+            <span class="float-tag float-tag--a" aria-hidden="true">MAKE A WISH <i>✦</i></span>
+            <span class="float-tag float-tag--b" aria-hidden="true">ALL FOR <b data-bind="friend.nickname">00</b></span>
+          </div>
+          <p class="medallion-hint">
+            <span class="medallion-hint__dot" aria-hidden="true"></span>
+            <span data-bind="hero.badgeCta">点一下徽章，会有小惊喜</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__footer container">
+        <ul class="hero__meta" id="hero-meta" aria-label="生日档案">
+          <li><span class="hero__meta-label">寿星</span><span class="hero__meta-value">00</span></li>
+          <li><span class="hero__meta-label">日期</span><span class="hero__meta-value">12.30</span></li>
+          <li><span class="hero__meta-label">今日宜</span><span class="hero__meta-value">许愿 · 收礼物 · 被偏爱</span></li>
+        </ul>
+        <a class="scroll-cue" href="#letter">
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+          <span data-bind="hero.scrollHint">向下，展开这封来信</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 跑马灯饰带 -->
+    <div class="ribbon-wrap" aria-hidden="true">
+      <div class="ribbon">
+        <div class="ribbon__track" id="ribbon-track"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         逐字祝福信
+         ==================================================================== -->
+    <section class="letter section" id="letter" aria-labelledby="letter-title">
+      <span class="letter__glow" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section-head section-head--center" data-reveal>
+          <p class="eyebrow eyebrow--center">
+            <span data-bind="letter.eyebrow">LETTER 01 · 见字如面</span>
+          </p>
+          <h2 class="section-title" id="letter-title">
+            <span data-bind="letter.title">写给你的信</span>
+            <em class="section-title__en" aria-hidden="true">A Letter for You</em>
+          </h2>
+          <p class="section-sub" data-bind="letter.subtitle">这封信，会一个字一个字地写给你。</p>
+        </header>
+
+        <div class="letter-wrap" data-reveal data-reveal-delay="1">
+          <article class="paper" id="paper" aria-label="写给 00 的生日祝福信">
+            <span class="paper__fold paper__fold--a" aria-hidden="true"></span>
+            <span class="paper__fold paper__fold--b" aria-hidden="true"></span>
+
+            <header class="paper__head">
+              <span class="paper__to" data-bind="letter.toLabel">TO · 00</span>
+              <span class="paper__ornament" aria-hidden="true">✦</span>
+              <span class="paper__issue" data-bind="letter.issueLabel">NO. 001 / MIDNIGHT MAIL</span>
+            </header>
+
+            <div class="paper__body">
+              <p class="paper__greeting" data-bind="letter.greeting">亲爱的 00：</p>
+
+              <div class="paper__text-wrap">
+                <div class="paper__text paper__text--sizer" id="letter-sizer" aria-hidden="true"></div>
+                <div class="paper__text paper__text--live" id="letter-typed" aria-hidden="true"></div>
+              </div>
+              <div class="sr-only" id="letter-accessible"></div>
+
+              <div class="paper__sign" id="letter-sign">
+                <div class="paper__sign-lines">
+                  <p class="paper__signature">
+                    <span class="paper__sign-dash" aria-hidden="true">——</span>
+                    <span data-bind="letter.signature">永远为你撑腰的朋友</span>
+                  </p>
+                  <p class="paper__date" data-bind="letter.dateLabel">2026.12.30 · 零点</p>
+                </div>
+                <div class="paper__seal" aria-hidden="true">
+                  <span class="paper__seal-num" data-bind="letter.sealText">00</span>
+                  <span class="paper__seal-star">✦</span>
+                </div>
+              </div>
+
+              <p class="paper__ps" id="letter-ps">
+                <span class="paper__ps-label">P.S.</span>
+                <span data-bind="letter.ps">读完别急着走，今晚的夜空还为你留着一场烟花。</span>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="letter-controls" data-reveal>
+          <span class="letter-controls__status">
+            <span class="typing-dots" id="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="letter-status" role="status" aria-live="polite">正在书写…</span>
+          </span>
+          <button class="btn btn--pill" id="letter-skip" type="button">直接展开全文</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         夜空许愿 · 烟花互动
+         ==================================================================== -->
+    <section class="sky" id="sky" aria-labelledby="sky-title">
+      <div class="sky__bg" aria-hidden="true">
+        <span class="sky__moon"></span>
+        <span class="sky__aurora sky__aurora--a"></span>
+        <span class="sky__aurora sky__aurora--b"></span>
+        <span class="sky__hill sky__hill--back"></span>
+        <span class="sky__hill sky__hill--front"></span>
+      </div>
+
+      <div class="container sky__inner">
+        <div class="sky__head">
+          <div class="sky__intro" data-reveal>
+            <p class="eyebrow">
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span data-bind="sky.eyebrow">MAKE A WISH · 今夜许愿</span>
+            </p>
+            <h2 class="section-title section-title--light sky__title" id="sky-title">
+              <span class="sky__title-line" data-sky-title="0">把心愿说给</span>
+              <span class="sky__title-line sky__title-line--accent" data-sky-title="1">夜空听</span>
+            </h2>
+            <p class="sky__lead" data-bind="sky.lead">轻触夜空，或选一句心愿，看它绽放成烟花。</p>
+          </div>
+
+          <aside class="sky__aside" data-reveal data-reveal-delay="2">
+            <div class="sky__counter" aria-live="polite">
+              <span class="sky__counter-label" data-bind="sky.counterLabel">已点亮</span>
+              <span class="sky__counter-num" id="sky-count">0</span>
+              <span class="sky__counter-unit" data-bind="sky.counterUnit">朵烟花</span>
+            </div>
+            <p class="sky__rule">
+              <span class="sky__rule-star" aria-hidden="true">✦</span>
+              <span data-bind="sky.finaleHint">每点亮 3 朵，就会有一场「00」专属惊喜</span>
+            </p>
+          </aside>
+        </div>
+
+        <div class="sky__stage" id="sky-stage">
+          <div class="sky__tap" aria-hidden="true">
+            <span class="sky__tap-rings">
+              <i></i>
+              <i></i>
+              <span class="sky__tap-icon">✦</span>
+            </span>
+          </div>
+          <p class="sky__hint" data-bind="sky.hint">轻触夜空，放一朵烟花</p>
+          <p class="sky__toast" id="sky-toast" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="sky__wishes" id="sky-wishes" data-reveal></div>
+
+        <div class="sky__foot" data-reveal>
+          <p class="sky__foot-note">
+            <span aria-hidden="true">✧</span>
+            <span>每一句心愿，都会绽放成不一样的花火</span>
+          </p>
+          <button class="btn btn--egg" id="egg-open-sky" type="button">
+            <span class="btn__icon" aria-hidden="true">✦</span>
+            <span data-bind="sky.eggButton">拆开隐藏彩蛋</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       页脚
+       ====================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <span class="site-footer__num" data-bind="friend.nickname">00</span>
+          <div class="site-footer__text">
+            <p class="site-footer__line" data-bind="footer.line">愿这一年，以及今后的每一年，你都快乐。</p>
+            <p class="site-footer__meta" data-bind="footer.meta">HAPPY BIRTHDAY · 2026.12.30 · 00:00</p>
+          </div>
+        </div>
+        <div class="site-footer__actions">
+          <button class="footer-link" id="replay-intro" type="button">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M16.2 7.4A6.8 6.8 0 1 0 16.8 12M16.2 3.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-bind="footer.replay">重播入场动画</span>
+          </button>
+          <a class="footer-link" href="#top">
+            <span data-bind="footer.backToTop">回到顶部</span>
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 16V4M4.8 9.2L10 4l5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span data-bind="footer.madeBy">Made with ♥ for 00</span>
+        <span class="site-footer__dot" aria-hidden="true">✦</span>
+        <span>零点送达 · 仅此一封</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       隐藏彩蛋弹窗
+       ====================================================================== -->
+  <div class="modal" id="egg-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="egg-title" tabindex="-1">
+      <button class="modal__close" type="button" data-modal-close aria-label="关闭彩蛋">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+
+      <header class="egg-head">
+        <p class="eyebrow eyebrow--center" data-bind="egg.badge">SECRET GIFT · 隐藏彩蛋</p>
+        <h2 class="egg-head__title" id="egg-title" data-bind="egg.title">00 专属兑换券</h2>
+        <p class="egg-head__sub" data-bind="egg.subtitle">没有期限，随时生效，请放心使用。</p>
+      </header>
+
+      <div class="egg-tickets" id="egg-tickets"></div>
+
+      <p class="egg-footnote" data-bind="egg.footnote">* 最终解释权归 00 所有，欢迎随时撒娇兑换。</p>
+      <button class="btn btn--primary btn--wide" type="button" data-modal-close>
+        <span data-bind="egg.closeLabel">收下彩蛋</span>
+        <span class="btn__icon" aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 顶部轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__star" aria-hidden="true">✦</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <noscript>
+    <p class="noscript-note">请开启 JavaScript，以查看逐字祝福和烟花互动。</p>
+  </noscript>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/fireworks.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
